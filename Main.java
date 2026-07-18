@@ -1,51 +1,34 @@
 
-class InvalidMarksException extends Exception {
-
-    public InvalidMarksException(String message) {
-        super(message);
-    }
+class CustomException extends Exception {
+public CustomException(String message) {
+super(message);
+}
 }
 
 
-class Student {
-
-    public void checkMarks(int marks) throws InvalidMarksException {
-
-        if (marks < 0) {
-            throw new InvalidMarksException("Marks cannot be negative.");
-
-        } else if (marks > 100) {
-            throw new InvalidMarksException("Marks cannot be greater than 100.");
-
-        } else {
-            System.out.println("Marks entered successfully: " + marks);
-        }
-    }
+class ExceptionDemo {
+public void performTask(int value) throws CustomException {
+if (value < 0) {
+throw new CustomException("Value cannot be negative");
+} else if (value > 100) {
+throw new CustomException("Value cannot exceed 100");
+} else {
+System.out.println("Task performed successfully");
+}
 }
 
+}
 
 public class Main {
+public static void main(String[] args) {
+ExceptionDemo demo = new ExceptionDemo();
 
-    public static void main(String[] args) {
-
-        Student student = new Student();
-
-        try {
-            student.checkMarks(85);     
-        } catch (InvalidMarksException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        try {
-            student.checkMarks(-20);   
-        } catch (InvalidMarksException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        try {
-            student.checkMarks(120);    
-        } catch (InvalidMarksException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-    }
+try {
+demo.performTask(50); 
+demo.performTask(-10); 
+demo.performTask(120); 
+} catch (CustomException e) {
+System.out.println("Custom Exception Caught: " + e.getMessage());
+}
+}
 }
